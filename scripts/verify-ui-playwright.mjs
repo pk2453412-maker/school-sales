@@ -21,8 +21,19 @@ function resolveChromePath() {
 }
 
 async function login(page, email, password, expectedPath) {
-  await page.goto(`${BASE_URL}/login`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector('input[name="email"]');
+  await page.goto(`${BASE_URL}/login`, { waitUntil: "networkidle" });
+  await page.waitForSelector('input[name="email"], input[type="email"]');
+  // Wait for hydration so the React submit handler is attached before clicking.
+  await page.waitForFunction(
+    () => {
+      const el = document.querySelector("form");
+      return (
+        el &&
+        Object.keys(el).some((k) => k.startsWith("__reactProps") || k.startsWith("__reactFiber"))
+      );
+    },
+    { timeout: 20000 },
+  );
   await page.fill('input[name="email"]', email);
   await page.fill('input[name="password"]', password);
   await Promise.all([

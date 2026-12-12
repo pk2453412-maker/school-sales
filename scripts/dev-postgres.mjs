@@ -7,8 +7,13 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.PG_PORT || 5433);
 
+import { existsSync } from "node:fs";
+
+const dataDir =
+  process.env.PGDATA_DIR ||
+  path.join(process.env.LOCALAPPDATA || root, "arclivo-pgdata");
 const pg = new EmbeddedPostgres({
-  databaseDir: path.join(root, ".pgdata"),
+  databaseDir: dataDir,
   user: "postgres",
   password: "postgres",
   port,
@@ -16,7 +21,9 @@ const pg = new EmbeddedPostgres({
   initdbFlags: ["--encoding=UTF8", "--locale=C"],
 });
 
-await pg.initialise();
+if (!existsSync(path.join(dataDir, "PG_VERSION"))) {
+  await pg.initialise();
+}
 await pg.start();
 console.log(`embedded-postgres listening on 127.0.0.1:${port}`);
 
