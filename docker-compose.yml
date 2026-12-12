@@ -1,0 +1,117 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-arclivo_sales}
+    # PostgreSQL is NOT exposed publicly; reachable only inside the isolated Docker network.
+    networks:
+      - arclivo_internal
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  migrate:
+    profiles: ["migrate"]
+    build:
+      context: .
+      target: migrator
+    networks:
+      - arclivo_internal
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-arclivo_sales}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    profiles: ["app"]
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - arclivo_internal
+      - arclivo_egress
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-arclivo_sales}
+      NEXTAUTH_URL: ${APP_BASE_URL:-https://sales.arclivolabs.com}
+      PRIVATE_STORAGE_DIR: /app/storage/private
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - private_storage:/app/storage/private
+      - quotations_storage:/app/storage/quotations
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  worker:
+    profiles: ["app"]
+    build:
+      context: .
+      target: worker
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - arclivo_internal
+      - arclivo_egress
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-arclivo_sales}
+      PRIVATE_STORAGE_DIR: /app/storage/private
+      BACKUP_DIR: /app/backups
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - private_storage:/app/storage/private
+      - quotations_storage:/app/storage/quotations
+      - backup_storage:/app/backups
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "pnpm",
+          "exec",
+          "tsx",
+          "-e",
+          "import { db } from './src/lib/db'; db.$queryRaw`SELECT 1`.then(()=>process.exit(0)).catch(()=>process.exit(1))",
+        ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+networks:
+  arclivo_internal:
+    internal: true
+  arclivo_egress:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  private_storage:
+  quotations_storage:
+  backup_storage:

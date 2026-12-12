@@ -1,0 +1,1922 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SALES_PARTNER
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  INACTIVE
+}
+
+enum LeadSource {
+  SELF_GENERATED
+  COMPANY_ASSIGNED
+  REFERRAL
+  WEBSITE_ENQUIRY
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  INTERESTED
+  DEMO_SCHEDULED
+  NEGOTIATION
+  CLOSED_WON
+  CLOSED_LOST
+}
+
+enum LeadPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum LeadActivityType {
+  LEAD_CREATED
+  DETAILS_UPDATED
+  STATUS_CHANGED
+  NOTE_ADDED
+  OWNERSHIP_ASSIGNED
+  OWNERSHIP_REASSIGNED
+  OWNERSHIP_RELEASED
+  OWNERSHIP_EXTENDED
+  DUPLICATE_WARNING_OVERRIDDEN
+  ARCHIVED
+  RESTORED
+  CALL_LOGGED
+  COMMUNICATION_REPORTED
+  FOLLOW_UP_SCHEDULED
+  FOLLOW_UP_RESCHEDULED
+  FOLLOW_UP_COMPLETED
+  FOLLOW_UP_CANCELLED
+  DEMO_REQUESTED
+  DEMO_BOOKING_SCHEDULED
+  DEMO_BOOKING_RESCHEDULED
+  DEMO_BOOKING_COMPLETED
+  DEMO_BOOKING_CANCELLED
+  QUOTATION_CREATED
+  QUOTATION_ISSUED
+  QUOTATION_SHARED
+  QUOTATION_ACCEPTANCE_REPORTED
+  QUOTATION_CANCELLED
+  CONTACT_PERMISSION_RESTORED
+  REFERRAL_ENQUIRY
+  CLIENT_REGISTRATION_SUBMITTED
+  CLIENT_CONVERTED
+  PAYMENT_REPORTED
+  PAYMENT_VERIFIED
+  PAYMENT_REVERSED
+  OWNERSHIP_EXPIRED_FLAGGED
+  COMMISSION_GENERATED
+  COMMISSION_APPROVED
+  COMMISSION_ADJUSTED
+}
+
+enum LeadImportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  COMPLETED_WITH_ERRORS
+  FAILED
+}
+
+enum LeadDuplicateReviewStatus {
+  OPEN
+  CONFIRMED_DUPLICATE
+  SEPARATE_CAMPUS
+}
+
+enum CallOutcome {
+  INTERESTED
+  NOT_INTERESTED
+  NO_ANSWER
+  CALL_BACK_LATER
+  DEMO_REQUESTED
+  WRONG_NUMBER
+  BUSY
+  CONNECTED
+  OTHER
+}
+
+enum CallDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum FollowUpType {
+  CALL
+  WHATSAPP
+  EMAIL
+  SCHOOL_VISIT
+  DEMO_DISCUSSION
+  PRICING_DISCUSSION
+  OTHER
+}
+
+enum FollowUpStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum FollowUpHistoryAction {
+  SCHEDULED
+  RESCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum CommunicationType {
+  WHATSAPP
+  EMAIL
+  IN_PERSON
+}
+
+enum CommunicationOutcome {
+  CONVERSATION_REPORTED
+  NO_RESPONSE
+  MESSAGE_SENT
+  OPTED_OUT
+  OTHER
+}
+
+enum DemoEnvironmentType {
+  SCHOOL_ADMIN_PANEL
+  TEACHER_PORTAL
+  STUDENT_PORTAL
+  PARENT_PORTAL
+  SCHOOL_WEBSITE
+}
+
+enum DemoType {
+  ONLINE_MEETING
+  SCHOOL_VISIT
+  PHONE_DEMO
+}
+
+enum DemoBookingStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum DemoOutcome {
+  INTERESTED
+  PRICING_REQUESTED
+  REQUIRES_ANOTHER_DEMO
+  DECISION_PENDING
+  NOT_INTERESTED
+  NO_SHOW
+}
+
+enum DemoBookingHistoryAction {
+  SCHEDULED
+  RESCHEDULED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PricingType {
+  PER_STUDENT
+  FLAT_RATE
+  HYBRID
+}
+
+enum BillingCycle {
+  MONTHLY
+  ANNUAL
+}
+
+enum AddonBillingCycle {
+  MONTHLY
+  ANNUAL
+  ONE_TIME
+}
+
+enum QuotationStatus {
+  DRAFT
+  ISSUED
+  ACCEPTANCE_REPORTED
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  SUPERSEDED
+}
+
+enum QuotationItemType {
+  SUBSCRIPTION
+  SETUP_FEE
+  ADDON
+  DISCOUNT
+  TAX
+}
+
+enum QuotationDiscountStatus {
+  NOT_REQUESTED
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum QuotationActivityAction {
+  CREATED
+  ISSUED
+  DOWNLOADED
+  SHARED
+  SHARE_REVOKED
+  REVISION_CREATED
+  DISCOUNT_REQUESTED
+  DISCOUNT_APPROVED
+  DISCOUNT_REJECTED
+  ACCEPTANCE_REPORTED
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+enum SchoolRegistrationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum RegistrationActivityAction {
+  SUBMITTED
+  REVIEWED
+  CHANGES_REQUESTED
+  UPDATED
+  APPROVED
+  REJECTED
+  CANCELLED
+  ATTRIBUTION_RESOLVED
+}
+
+enum SchoolClientStatus {
+  ONBOARDING
+  ACTIVE
+  SUSPENDED
+  EXPIRED
+  CANCELLED
+}
+
+enum SubscriptionStatus {
+  PENDING_ACTIVATION
+  TRIAL
+  ACTIVE
+  EXPIRED
+  SUSPENDED
+  CANCELLED
+}
+
+enum ClientPaymentMethod {
+  UPI
+  BANK_TRANSFER
+  CHEQUE
+  CASH
+  OTHER
+}
+
+enum PaymentVerificationStatus {
+  REPORTED
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+  REVERSED
+}
+
+enum PaymentActivityAction {
+  REPORTED
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+  REVERSED
+  REVERSAL_RECORDED
+  NOTE_ADDED
+}
+
+enum ReferralAttributionType {
+  REFERRAL_LINK
+  EXISTING_LEAD
+  COMPANY_ASSIGNED
+  DIRECT
+}
+
+enum ReferralAttributionStatus {
+  PENDING
+  CONFIRMED
+  CONFLICT
+  REJECTED
+}
+
+enum ClientOnboardingStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  BLOCKED
+}
+
+enum OnboardingTaskStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+enum ClientActivityType {
+  REGISTRATION_SUBMITTED
+  REGISTRATION_REVIEWED
+  REGISTRATION_CHANGES_REQUESTED
+  PAYMENT_REPORTED
+  PAYMENT_VERIFIED
+  PAYMENT_REVERSED
+  PAYMENT_REJECTED
+  CLIENT_CONVERTED
+  SUBSCRIPTION_ACTIVATED
+  ONBOARDING_STARTED
+  ONBOARDING_UPDATED
+  ERP_PROVISIONED
+  CLIENT_STATUS_CHANGED
+  SUBSCRIPTION_RENEWAL_REMINDER
+  COMMISSION_GENERATED
+}
+
+enum RegistrationTokenPurpose {
+  REGISTRATION
+  STATUS
+}
+
+enum CommissionPaymentType {
+  INITIAL
+  RENEWAL
+  ALL
+}
+
+enum CommissionStatus {
+  PENDING_APPROVAL
+  APPROVED
+  PARTIALLY_PAID
+  PAID
+  REJECTED
+  REVERSED
+}
+
+enum CommissionAdjustmentType {
+  PAYMENT_REVERSAL
+  PARTIAL_REFUND
+  MANUAL_CORRECTION
+  RECOVERY
+}
+
+enum PayoutAccountVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum PayoutStatus {
+  REQUESTED
+  UNDER_REVIEW
+  APPROVED
+  PROCESSING
+  PAID
+  REJECTED
+  CANCELLED
+  FAILED
+}
+
+enum PayoutPaymentMethod {
+  BANK_TRANSFER
+  UPI
+  NEFT
+  IMPS
+  RTGS
+  OTHER
+}
+
+enum SalesResourceType {
+  BROCHURE
+  PRESENTATION
+  IMAGE
+  CALLING_SCRIPT
+  WHATSAPP_TEMPLATE
+  EMAIL_TEMPLATE
+  OBJECTION_HANDLING
+  QUOTATION_GUIDE
+  FEATURE_GUIDE
+  FAQ
+  VIDEO_LINK
+  EXTERNAL_LINK
+}
+
+enum TrainingProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum SupportCategory {
+  TECHNICAL_ISSUE
+  PRODUCT_QUESTION
+  LEAD_OWNERSHIP_ISSUE
+  CLIENT_ONBOARDING
+  COMMISSION_ISSUE
+  PAYOUT_ISSUE
+  DATA_CORRECTION
+  ACCOUNT_CLOSURE
+  OTHER
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_PARTNER
+  RESOLVED
+  CLOSED
+}
+
+enum AnnouncementAudience {
+  ALL_PARTNERS
+  SELECTED_PARTNERS
+  ADMINS
+  ALL
+}
+
+enum AnnouncementPriority {
+  NORMAL
+  IMPORTANT
+  URGENT
+}
+
+enum PartnerTargetType {
+  CLIENT_CONVERSIONS
+  REVENUE
+  LEADS
+  DEMOS
+}
+
+enum NotificationPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum AutomationJobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AutomationRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+enum DeliveryChannel {
+  IN_APP
+  EMAIL
+  WEB_PUSH
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+model User {
+  id                           String                 @id @default(cuid())
+  fullName                     String
+  email                        String                 @unique
+  phone                        String?
+  passwordHash                 String
+  role                         UserRole               @default(SALES_PARTNER)
+  status                       AccountStatus          @default(PENDING)
+  lastLoginAt                  DateTime?
+  passwordChangedAt            DateTime?
+  createdAt                    DateTime               @default(now())
+  updatedAt                    DateTime               @updatedAt
+  salesPartner                 SalesPartner?
+  passwordResetTokens          PasswordResetToken[]
+  activityLogs                 ActivityLog[]
+  invitationsSent              PartnerInvitation[]    @relation("InvitationIssuer")
+  createdLeads                 SchoolLead[]           @relation("LeadCreator")
+  leadActivities               LeadActivity[]         @relation("LeadActivityPerformer")
+  ownershipChanges             LeadOwnershipHistory[] @relation("OwnershipChanger")
+  leadImportJobs               LeadImportJob[]        @relation("LeadImportUser")
+  duplicateReviewsSubmitted    LeadDuplicateReview[]  @relation("DuplicateReviewRequester")
+  duplicateReviewsResolved     LeadDuplicateReview[]  @relation("DuplicateReviewResolver")
+  callLogsPerformed            CallLog[]              @relation("CallLogPerformer")
+  followUpsCreated             FollowUp[]             @relation("FollowUpCreator")
+  followUpsCompleted           FollowUp[]             @relation("FollowUpCompleter")
+  followUpHistory              FollowUpHistory[]      @relation("FollowUpHistoryPerformer")
+  communicationsPerformed      CommunicationLog[]     @relation("CommunicationPerformer")
+  demoEnvironmentsCreated      DemoEnvironment[]      @relation("DemoEnvironmentCreator")
+  demoBookingsCreated          DemoBooking[]          @relation("DemoBookingCreator")
+  demoBookingHistory           DemoBookingHistory[]   @relation("DemoBookingHistoryPerformer")
+  pricingVersionsCreated       PricingPlanVersion[]   @relation("PricingVersionCreator")
+  quotationsCreated            Quotation[]            @relation("QuotationCreator")
+  quotationActivities          QuotationActivity[]    @relation("QuotationActivityPerformer")
+  quotationSharesCreated       QuotationShareToken[]  @relation("QuotationShareCreator")
+  quotationDiscountReviews     Quotation[]            @relation("QuotationDiscountReviewer")
+  schoolClientsVerified        SchoolClient[]         @relation("ClientVerifier")
+  registrationsReviewed        SchoolRegistration[]   @relation("RegistrationReviewer")
+  registrationActivities       SchoolRegistrationActivity[] @relation("RegistrationActivityActor")
+  paymentsVerified             ClientPayment[]        @relation("PaymentVerifier")
+  paymentsReported             ClientPayment[]        @relation("PaymentReporter")
+  paymentEvidenceUploaded      PaymentEvidence[]      @relation("PaymentEvidenceUploader")
+  paymentActivities            PaymentActivity[]      @relation("PaymentActivityPerformer")
+  referralAttributionsReviewed ReferralAttribution[]  @relation("AttributionReviewer")
+  clientOnboardingsAssigned    ClientOnboarding[]     @relation("OnboardingAdmin")
+  onboardingTasksCompleted     OnboardingTask[]       @relation("OnboardingTaskCompleter")
+  clientActivities             ClientActivity[]       @relation("ClientActivityPerformer")
+  registrationTokensCreated    RegistrationToken[]    @relation("RegistrationTokenCreator")
+  commissionRulesCreated       CommissionRule[]       @relation("CommissionRuleCreator")
+  commissionsApproved          CommissionTransaction[] @relation("CommissionApprover")
+  commissionAdjustments        CommissionAdjustment[] @relation("CommissionAdjustmentCreator")
+  payoutAccountsVerified       PartnerPayoutAccount[] @relation("PayoutAccountVerifier")
+  payoutRequestsReviewed       PayoutRequest[]        @relation("PayoutReviewer")
+  payoutTransactionsRecorded   PayoutTransaction[]    @relation("PayoutRecorder")
+  salesResourcesCreated        SalesResource[]        @relation("SalesResourceCreator")
+  trainingModulesCreated       TrainingModule[]       @relation("TrainingModuleCreator")
+  supportTicketsAssigned       SupportTicket[]        @relation("SupportAdmin")
+  supportMessagesSent          SupportMessage[]       @relation("SupportMessageSender")
+  announcementsCreated         Announcement[]         @relation("AnnouncementCreator")
+  partnerTargetsCreated        PartnerTarget[]        @relation("PartnerTargetCreator")
+  notifications                Notification[]         @relation("NotificationRecipient")
+  notificationPreferences      NotificationPreference[]
+  pushSubscriptions            PushSubscription[]
+
+  @@index([role, status])
+}
+
+model SalesPartner {
+  id                     String                 @id @default(cuid())
+  userId                 String                 @unique
+  partnerCode            String                 @unique
+  profileImage           String?
+  state                  String?
+  district               String?
+  city                   String?
+  commissionRate         Decimal                @default(0) @db.Decimal(5, 2)
+  joiningDate            DateTime               @default(now())
+  onboardingCompletedAt  DateTime?
+  onboardingDismissedAt  DateTime?
+  termsAcceptedAt        DateTime?
+  marketingOptIn         Boolean                @default(false)
+  marketingOptInUpdatedAt DateTime?
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+  user                   User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignedLeads          SchoolLead[]           @relation("AssignedPartner")
+  previousLeadOwners     LeadOwnershipHistory[] @relation("PreviousLeadOwner")
+  newLeadOwners          LeadOwnershipHistory[] @relation("NewLeadOwner")
+  leadImportJobs         LeadImportJob[]        @relation("LeadImportPartner")
+  callLogs               CallLog[]
+  followUps              FollowUp[]
+  communicationLogs      CommunicationLog[]
+  demoBookings           DemoBooking[]
+  quotations             Quotation[]
+  schoolClients          SchoolClient[]
+  registrations          SchoolRegistration[]   @relation("RegistrationPartner")
+  referralLinks          ReferralLink[]
+  referralAttributions   ReferralAttribution[]
+  commissionRules        CommissionRule[]
+  commissionTransactions CommissionTransaction[]
+  payoutAccounts         PartnerPayoutAccount[]
+  payoutRequests         PayoutRequest[]
+  payoutTransactions     PayoutTransaction[]
+  trainingProgress       TrainingProgress[]
+  supportTickets         SupportTicket[]
+  announcementRecipients AnnouncementRecipient[]
+  targets                PartnerTarget[]
+
+  @@index([state, district])
+}
+
+model PartnerInvitation {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  invitedBy String
+  createdAt DateTime  @default(now())
+  inviter   User      @relation("InvitationIssuer", fields: [invitedBy], references: [id], onDelete: Restrict)
+
+  @@index([email, expiresAt])
+  @@index([invitedBy, createdAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  action     String
+  entityType String?
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([entityType, entityId])
+}
+
+model SystemSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model LoginRateLimit {
+  keyHash       String    @id
+  attempts      Int       @default(0)
+  windowStarted DateTime  @default(now())
+  blockedUntil  DateTime?
+  updatedAt     DateTime  @updatedAt
+
+  @@index([blockedUntil])
+}
+
+model SchoolLead {
+  id                     String                 @id @default(cuid())
+  leadCode               String                 @unique
+  schoolName             String
+  normalizedSchoolName   String
+  schoolType             String?
+  primaryPhone           String
+  normalizedPhone        String
+  alternatePhone         String?
+  contactPersonName      String?
+  contactPersonRole      String?
+  email                  String?
+  website                String?
+  websiteDomain          String?
+  address                String?
+  normalizedAddress      String?
+  city                   String
+  normalizedCity         String
+  district               String?
+  state                  String?
+  normalizedState        String?
+  pinCode                String?
+  udiseCode              String?                @unique
+  studentCount           Int?
+  existingSoftware       String?
+  requirements           String?                @db.Text
+  notes                  String?                @db.Text
+  source                 LeadSource             @default(SELF_GENERATED)
+  status                 LeadStatus             @default(NEW)
+  priority               LeadPriority           @default(MEDIUM)
+  assignedPartnerId      String?
+  createdById            String
+  ownershipStartedAt       DateTime?
+  ownershipExpiresAt       DateTime?
+  ownershipReviewFlaggedAt DateTime?
+  lastActivityAt           DateTime               @default(now())
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+  archivedAt             DateTime?
+  contactOptOutAt        DateTime?
+  phoneNeedsVerification Boolean                @default(false)
+  assignedPartner        SalesPartner?          @relation("AssignedPartner", fields: [assignedPartnerId], references: [id], onDelete: SetNull)
+  createdBy              User                   @relation("LeadCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  activities             LeadActivity[]
+  ownershipHistory       LeadOwnershipHistory[]
+  duplicateReviews       LeadDuplicateReview[]
+  callLogs               CallLog[]
+  followUps              FollowUp[]
+  communicationLogs      CommunicationLog[]
+  demoBookings           DemoBooking[]
+  quotations             Quotation[]
+  registrations          SchoolRegistration[]
+  client                 SchoolClient?
+  referralAttributions   ReferralAttribution[]
+
+  @@index([assignedPartnerId, archivedAt, createdAt])
+  @@index([assignedPartnerId, status, createdAt])
+  @@index([status, updatedAt])
+  @@index([source, createdAt])
+  @@index([normalizedSchoolName, normalizedCity])
+  @@index([normalizedSchoolName, normalizedCity, normalizedAddress])
+  @@index([normalizedPhone])
+  @@index([websiteDomain])
+  @@index([ownershipExpiresAt])
+  @@index([createdAt])
+}
+
+model LeadActivity {
+  id             String           @id @default(cuid())
+  leadId         String
+  performedById  String
+  activityType   LeadActivityType
+  description    String           @db.Text
+  previousStatus LeadStatus?
+  newStatus      LeadStatus?
+  metadata       Json?
+  createdAt      DateTime         @default(now())
+  lead           SchoolLead       @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  performedBy    User             @relation("LeadActivityPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([leadId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model LeadOwnershipHistory {
+  id                String        @id @default(cuid())
+  leadId            String
+  previousPartnerId String?
+  newPartnerId      String?
+  changedById       String
+  reason            String        @db.Text
+  createdAt         DateTime      @default(now())
+  lead              SchoolLead    @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  previousPartner   SalesPartner? @relation("PreviousLeadOwner", fields: [previousPartnerId], references: [id], onDelete: SetNull)
+  newPartner        SalesPartner? @relation("NewLeadOwner", fields: [newPartnerId], references: [id], onDelete: SetNull)
+  changedBy         User          @relation("OwnershipChanger", fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([leadId, createdAt])
+  @@index([previousPartnerId, createdAt])
+  @@index([newPartnerId, createdAt])
+}
+
+model LeadImportJob {
+  id               String            @id @default(cuid())
+  importedById     String
+  partnerId        String?
+  originalFileName String
+  requestKey       String            @unique
+  totalRows        Int               @default(0)
+  successfulRows   Int               @default(0)
+  duplicateRows    Int               @default(0)
+  failedRows       Int               @default(0)
+  status           LeadImportStatus  @default(PENDING)
+  createdAt        DateTime          @default(now())
+  completedAt      DateTime?
+  importedBy       User              @relation("LeadImportUser", fields: [importedById], references: [id], onDelete: Restrict)
+  partner          SalesPartner?     @relation("LeadImportPartner", fields: [partnerId], references: [id], onDelete: SetNull)
+  errors           LeadImportError[]
+
+  @@index([importedById, createdAt])
+  @@index([partnerId, createdAt])
+  @@index([status, createdAt])
+}
+
+model LeadImportError {
+  id           String        @id @default(cuid())
+  importJobId  String
+  rowNumber    Int
+  errorCode    String
+  errorMessage String        @db.Text
+  createdAt    DateTime      @default(now())
+  importJob    LeadImportJob @relation(fields: [importJobId], references: [id], onDelete: Cascade)
+
+  @@unique([importJobId, rowNumber])
+  @@index([importJobId, createdAt])
+}
+
+model LeadDuplicateReview {
+  id                   String                    @id @default(cuid())
+  leadId               String
+  requestedById        String
+  reviewedById         String?
+  schoolName           String
+  normalizedSchoolName String
+  phone                String
+  city                 String
+  normalizedCity       String
+  state                String?
+  address              String?
+  udiseCode            String?
+  reason               String                    @db.Text
+  status               LeadDuplicateReviewStatus @default(OPEN)
+  resolutionNote       String?                   @db.Text
+  reviewedAt           DateTime?
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+  lead                 SchoolLead                @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  requestedBy          User                      @relation("DuplicateReviewRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  reviewedBy           User?                     @relation("DuplicateReviewResolver", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt])
+  @@index([leadId, status, createdAt])
+  @@index([requestedById, createdAt])
+}
+
+model CallLog {
+  id             String        @id @default(cuid())
+  leadId         String
+  partnerId      String
+  performedById  String
+  callOutcome    CallOutcome
+  callDirection  CallDirection @default(OUTBOUND)
+  contactNumber  String?
+  notes          String?       @db.Text
+  idempotencyKey String        @unique
+  occurredAt     DateTime      @default(now())
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  lead           SchoolLead    @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  partner        SalesPartner  @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  performedBy    User          @relation("CallLogPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([partnerId, occurredAt])
+  @@index([partnerId, callOutcome, occurredAt])
+  @@index([leadId, occurredAt])
+}
+
+model FollowUp {
+  id                 String            @id @default(cuid())
+  leadId             String
+  partnerId          String
+  createdById        String
+  demoBookingId      String?           @unique
+  title              String
+  followUpType       FollowUpType
+  scheduledAt        DateTime
+  priority           LeadPriority?
+  status             FollowUpStatus    @default(PENDING)
+  notes              String?           @db.Text
+  completedAt        DateTime?
+  completedById      String?
+  cancelledAt        DateTime?
+  cancellationReason String?           @db.Text
+  reminderSentAt     DateTime?
+  idempotencyKey     String            @unique
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  lead               SchoolLead        @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  partner            SalesPartner      @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  createdBy          User              @relation("FollowUpCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  completedBy        User?             @relation("FollowUpCompleter", fields: [completedById], references: [id], onDelete: Restrict)
+  demoBooking        DemoBooking?      @relation(fields: [demoBookingId], references: [id], onDelete: Restrict)
+  history            FollowUpHistory[]
+
+  @@index([partnerId, status, scheduledAt])
+  @@index([partnerId, completedAt])
+  @@index([leadId, status, scheduledAt])
+  @@index([createdById, createdAt])
+}
+
+model SchoolRegistration {
+  id                   String                   @id @default(cuid())
+  registrationCode     String                   @unique
+  leadId               String?
+  attributedPartnerId  String?
+  quotationId          String?
+  referralLinkId       String?
+  schoolName           String
+  contactPersonName    String
+  primaryPhone         String
+  email                String?
+  website              String?
+  udiseCode            String?
+  existingSoftware     String?
+  studentCount         Int?
+  address              String?
+  city                 String
+  district             String?
+  state                String?
+  pinCode              String?
+  requirements         String?                  @db.Text
+  privacyNoticeVersion String
+  termsAcceptedAt      DateTime?
+  marketingConsent     Boolean                  @default(false)
+  marketingConsentAt   DateTime?
+  allowPartialPayment  Boolean                  @default(false)
+  minimumPaymentAmount Decimal?                 @db.Decimal(12, 2)
+  paymentClarification String?                  @db.Text
+  status               SchoolRegistrationStatus @default(SUBMITTED)
+  submittedAt          DateTime                 @default(now())
+  reviewedAt           DateTime?
+  reviewedById         String?
+  rejectionReason      String?                  @db.Text
+  reviewNote           String?                  @db.Text
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+  lead                 SchoolLead?              @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  attributedPartner    SalesPartner?            @relation("RegistrationPartner", fields: [attributedPartnerId], references: [id], onDelete: SetNull)
+  quotation            Quotation?               @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  referralLink         ReferralLink?            @relation(fields: [referralLinkId], references: [id], onDelete: SetNull)
+  reviewedBy           User?                    @relation("RegistrationReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  client               SchoolClient?
+  payments             ClientPayment[]
+  tokens               RegistrationToken[]
+  attributions         ReferralAttribution[]
+  activities           SchoolRegistrationActivity[]
+
+  @@index([status, submittedAt])
+  @@index([attributedPartnerId, status, submittedAt])
+  @@index([primaryPhone, createdAt])
+  @@index([email, createdAt])
+  @@index([udiseCode])
+  @@index([leadId, status])
+  @@index([quotationId])
+}
+
+model SchoolClient {
+  id                String               @id @default(cuid())
+  clientCode        String               @unique
+  leadId            String               @unique
+  salesPartnerId    String
+  registrationId    String               @unique
+  quotationId       String
+  schoolName        String
+  legalSchoolName   String?
+  schoolType        String?
+  udiseCode         String?              @unique
+  studentCount      Int
+  contactPersonName String
+  contactPersonRole String?
+  primaryPhone      String
+  email             String?
+  website           String?
+  address           String?
+  city              String
+  district          String?
+  state             String?
+  pinCode           String?
+  clientSource      LeadSource
+  status            SchoolClientStatus   @default(ONBOARDING)
+  convertedAt       DateTime             @default(now())
+  verifiedById      String
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  lead              SchoolLead           @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  salesPartner      SalesPartner         @relation(fields: [salesPartnerId], references: [id], onDelete: Restrict)
+  registration      SchoolRegistration   @relation(fields: [registrationId], references: [id], onDelete: Restrict)
+  quotation         Quotation            @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  verifiedBy        User                 @relation("ClientVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
+  subscriptions     SchoolSubscription[]
+  payments          ClientPayment[]
+  onboarding             ClientOnboarding?
+  activities             ClientActivity[]
+  commissionTransactions CommissionTransaction[]
+
+  @@index([salesPartnerId, status, convertedAt])
+  @@index([status, convertedAt])
+  @@index([city, state])
+  @@index([primaryPhone])
+}
+
+model SchoolSubscription {
+  id                   String             @id @default(cuid())
+  clientId             String
+  quotationId          String
+  pricingPlanVersionId String
+  planNameSnapshot     String
+  studentCount         Int
+  billingCycle         BillingCycle
+  currency             String             @default("INR")
+  contractAmount       Decimal            @db.Decimal(12, 2)
+  taxAmount            Decimal            @default(0) @db.Decimal(12, 2)
+  startDate            DateTime?
+  endDate              DateTime?
+  status                   SubscriptionStatus @default(PENDING_ACTIVATION)
+  activatedAt              DateTime?
+  lastRenewalReminderDays  Int?
+  createdAt                DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  client               SchoolClient       @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  quotation            Quotation          @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  pricingPlanVersion   PricingPlanVersion @relation(fields: [pricingPlanVersionId], references: [id], onDelete: Restrict)
+  payments             ClientPayment[]
+
+  @@index([clientId, status])
+  @@index([status, endDate])
+  @@index([quotationId])
+  @@index([pricingPlanVersionId])
+}
+
+model ClientPayment {
+  id                   String                    @id @default(cuid())
+  paymentCode          String                    @unique
+  registrationId       String
+  clientId             String?
+  quotationId          String
+  subscriptionId       String?
+  amount               Decimal                   @db.Decimal(12, 2)
+  currency             String                    @default("INR")
+  paymentMethod        ClientPaymentMethod
+  transactionReference String?
+  paymentDate          DateTime
+  verificationStatus   PaymentVerificationStatus @default(REPORTED)
+  reportedById         String?
+  reportedByName       String?
+  verifiedById         String?
+  verifiedAt           DateTime?
+  rejectionReason      String?                   @db.Text
+  reversesPaymentId    String?                   @unique
+  idempotencyKey        String                   @unique
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+  registration         SchoolRegistration        @relation(fields: [registrationId], references: [id], onDelete: Restrict)
+  client               SchoolClient?             @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  quotation            Quotation                 @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  subscription         SchoolSubscription?       @relation(fields: [subscriptionId], references: [id], onDelete: Restrict)
+  verifiedBy           User?                     @relation("PaymentVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
+  reportedBy           User?                     @relation("PaymentReporter", fields: [reportedById], references: [id], onDelete: Restrict)
+  reversalOf           ClientPayment?            @relation("PaymentReversal", fields: [reversesPaymentId], references: [id], onDelete: Restrict)
+  reversal             ClientPayment?            @relation("PaymentReversal")
+  evidence              PaymentEvidence[]
+  activities            PaymentActivity[]
+  commissionTransaction CommissionTransaction?
+  commissionAdjustments CommissionAdjustment[] @relation("ReversalAdjustmentPayment")
+
+  @@index([registrationId, verificationStatus, createdAt])
+  @@index([clientId, verificationStatus, paymentDate])
+  @@index([quotationId])
+  @@index([subscriptionId])
+  @@index([transactionReference])
+  @@index([verificationStatus, paymentDate])
+}
+
+model PaymentEvidence {
+  id               String        @id @default(cuid())
+  paymentId        String
+  storageKey       String        @unique
+  originalFileName String
+  mimeType         String
+  fileSize         Int
+  uploadedById     String?
+  createdAt        DateTime      @default(now())
+  deletedAt        DateTime?
+  payment          ClientPayment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  uploadedBy       User?         @relation("PaymentEvidenceUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@index([paymentId, createdAt])
+  @@index([uploadedById, createdAt])
+}
+
+model ReferralLink {
+  id            String                @id @default(cuid())
+  partnerId     String
+  referralCode  String                @unique
+  campaignName  String?
+  isActive      Boolean               @default(true)
+  expiresAt     DateTime?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  partner       SalesPartner          @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  visits        ReferralVisit[]
+  registrations SchoolRegistration[]
+  attributions  ReferralAttribution[]
+
+  @@index([partnerId, isActive, createdAt])
+  @@index([isActive, expiresAt])
+}
+
+model ReferralVisit {
+  id                         String       @id @default(cuid())
+  referralLinkId             String
+  anonymousSessionIdentifier String
+  visitedAt                  DateTime     @default(now())
+  referralLink               ReferralLink @relation(fields: [referralLinkId], references: [id], onDelete: Cascade)
+
+  @@unique([referralLinkId, anonymousSessionIdentifier])
+  @@index([referralLinkId, visitedAt])
+}
+
+model ReferralAttribution {
+  id                  String                    @id @default(cuid())
+  referralLinkId      String?
+  registrationId      String
+  leadId              String?
+  attributedPartnerId String?
+  attributionType     ReferralAttributionType
+  attributionStatus   ReferralAttributionStatus @default(PENDING)
+  attributedAt        DateTime                  @default(now())
+  reviewedById        String?
+  reviewReason        String?                   @db.Text
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
+  referralLink        ReferralLink?             @relation(fields: [referralLinkId], references: [id], onDelete: SetNull)
+  registration        SchoolRegistration        @relation(fields: [registrationId], references: [id], onDelete: Restrict)
+  lead                SchoolLead?               @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  attributedPartner   SalesPartner?             @relation(fields: [attributedPartnerId], references: [id], onDelete: SetNull)
+  reviewedBy          User?                     @relation("AttributionReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([registrationId, createdAt])
+  @@index([leadId, attributionStatus])
+  @@index([attributedPartnerId, attributionStatus, attributedAt])
+  @@index([referralLinkId, attributionStatus])
+}
+
+model ClientOnboarding {
+  id               String                 @id @default(cuid())
+  clientId         String                 @unique
+  assignedAdminId  String?
+  onboardingStatus ClientOnboardingStatus @default(PENDING)
+  externalSchoolId String?
+  schoolPortalUrl  String?
+  schoolWebsiteUrl String?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  notes            String?                @db.Text
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  client           SchoolClient           @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  assignedAdmin    User?                  @relation("OnboardingAdmin", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  tasks            OnboardingTask[]
+
+  @@index([onboardingStatus, updatedAt])
+  @@index([assignedAdminId, onboardingStatus])
+}
+
+model OnboardingTask {
+  id            String               @id @default(cuid())
+  onboardingId  String
+  title         String
+  description   String?              @db.Text
+  status        OnboardingTaskStatus @default(TODO)
+  sortOrder     Int                  @default(0)
+  completedById String?
+  completedAt   DateTime?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  onboarding    ClientOnboarding     @relation(fields: [onboardingId], references: [id], onDelete: Restrict)
+  completedBy   User?                @relation("OnboardingTaskCompleter", fields: [completedById], references: [id], onDelete: Restrict)
+
+  @@index([onboardingId, sortOrder])
+  @@index([status, updatedAt])
+}
+
+model ClientActivity {
+  id            String             @id @default(cuid())
+  clientId      String
+  performedById String?
+  activityType  ClientActivityType
+  description   String             @db.Text
+  metadata      Json?
+  createdAt     DateTime           @default(now())
+  client        SchoolClient       @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  performedBy   User?              @relation("ClientActivityPerformer", fields: [performedById], references: [id], onDelete: SetNull)
+
+  @@index([clientId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model PaymentActivity {
+  id             String                     @id @default(cuid())
+  paymentId      String
+  performedById  String?
+  performedByName String?
+  action         PaymentActivityAction
+  previousStatus PaymentVerificationStatus?
+  newStatus      PaymentVerificationStatus?
+  amount         Decimal?                   @db.Decimal(12, 2)
+  notes          String?                    @db.Text
+  metadata       Json?
+  createdAt      DateTime                   @default(now())
+  payment        ClientPayment              @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  performedBy    User?                      @relation("PaymentActivityPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([paymentId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model SchoolRegistrationActivity {
+  id              String                    @id @default(cuid())
+  registrationId  String
+  performedById   String?
+  performedByName String?
+  action          RegistrationActivityAction
+  description     String                    @db.Text
+  metadata        Json?
+  createdAt       DateTime                  @default(now())
+  registration    SchoolRegistration        @relation(fields: [registrationId], references: [id], onDelete: Restrict)
+  performedBy     User?                     @relation("RegistrationActivityActor", fields: [performedById], references: [id], onDelete: SetNull)
+
+  @@index([registrationId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model RegistrationToken {
+  id             String                   @id @default(cuid())
+  registrationId String
+  tokenHash      String                   @unique
+  purpose        RegistrationTokenPurpose
+  expiresAt      DateTime
+  usedAt         DateTime?
+  revokedAt      DateTime?
+  createdById    String?
+  createdAt      DateTime                 @default(now())
+  registration   SchoolRegistration       @relation(fields: [registrationId], references: [id], onDelete: Restrict)
+  createdBy      User?                    @relation("RegistrationTokenCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([registrationId, purpose, expiresAt])
+  @@index([expiresAt, revokedAt])
+}
+
+model FollowUpHistory {
+  id                  String                @id @default(cuid())
+  followUpId          String
+  performedById       String
+  action              FollowUpHistoryAction
+  previousScheduledAt DateTime?
+  newScheduledAt      DateTime?
+  previousStatus      FollowUpStatus?
+  newStatus           FollowUpStatus?
+  reason              String?               @db.Text
+  createdAt           DateTime              @default(now())
+  followUp            FollowUp              @relation(fields: [followUpId], references: [id], onDelete: Restrict)
+  performedBy         User                  @relation("FollowUpHistoryPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([followUpId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model CommunicationLog {
+  id                   String               @id @default(cuid())
+  leadId               String
+  partnerId            String
+  performedById        String
+  communicationType    CommunicationType
+  communicationOutcome CommunicationOutcome
+  notes                String?              @db.Text
+  idempotencyKey       String               @unique
+  occurredAt           DateTime             @default(now())
+  createdAt            DateTime             @default(now())
+  lead                 SchoolLead           @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  partner              SalesPartner         @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  performedBy          User                 @relation("CommunicationPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([partnerId, occurredAt])
+  @@index([leadId, occurredAt])
+  @@index([partnerId, communicationType, occurredAt])
+}
+
+model DemoEnvironment {
+  id           String              @id @default(cuid())
+  name         String
+  description  String              @db.Text
+  demoUrl      String
+  demoType     DemoEnvironmentType
+  instructions String?             @db.Text
+  isActive     Boolean             @default(false)
+  sortOrder    Int                 @default(0)
+  createdById  String
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  createdBy    User                @relation("DemoEnvironmentCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([isActive, sortOrder])
+  @@index([createdById, createdAt])
+}
+
+model DemoBooking {
+  id                 String               @id @default(cuid())
+  bookingCode        String               @unique
+  leadId             String
+  partnerId          String
+  createdById        String
+  demoType           DemoType
+  scheduledAt        DateTime
+  durationMinutes    Int                  @default(30)
+  contactPerson      String?
+  meetingUrl         String?
+  meetingLocation    String?
+  notes              String?              @db.Text
+  status             DemoBookingStatus    @default(SCHEDULED)
+  completedAt        DateTime?
+  outcome            DemoOutcome?
+  cancelledAt        DateTime?
+  cancellationReason String?              @db.Text
+  reminder24hSentAt  DateTime?
+  reminder1hSentAt   DateTime?
+  idempotencyKey     String               @unique
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  lead               SchoolLead           @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  partner            SalesPartner         @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  createdBy          User                 @relation("DemoBookingCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  history            DemoBookingHistory[]
+  followUp           FollowUp?
+
+  @@index([partnerId, status, scheduledAt])
+  @@index([leadId, status, scheduledAt])
+  @@index([createdById, createdAt])
+}
+
+model DemoBookingHistory {
+  id                  String                   @id @default(cuid())
+  bookingId           String
+  performedById       String
+  action              DemoBookingHistoryAction
+  previousScheduledAt DateTime?
+  newScheduledAt      DateTime?
+  previousStatus      DemoBookingStatus?
+  newStatus           DemoBookingStatus?
+  notes               String?                  @db.Text
+  createdAt           DateTime                 @default(now())
+  booking             DemoBooking              @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  performedBy         User                     @relation("DemoBookingHistoryPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([bookingId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model PricingPlan {
+  id                  String               @id @default(cuid())
+  planCode            String               @unique
+  name                String
+  description         String               @db.Text
+  pricingType         PricingType
+  currency            String               @default("INR")
+  billingCycleOptions BillingCycle[]       @default([MONTHLY])
+  isActive            Boolean              @default(false)
+  sortOrder           Int                  @default(0)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  versions            PricingPlanVersion[]
+  addons              PricingAddon[]
+  commissionRules     CommissionRule[]
+
+  @@index([isActive, sortOrder])
+}
+
+model PricingPlanVersion {
+  id                        String               @id @default(cuid())
+  planId                    String
+  version                   Int
+  pricePerStudent           Decimal?             @db.Decimal(12, 2)
+  flatSubscriptionPrice     Decimal?             @db.Decimal(12, 2)
+  minimumSubscriptionAmount Decimal?             @db.Decimal(12, 2)
+  setupFee                  Decimal              @default(0) @db.Decimal(12, 2)
+  monthlyDiscount           Decimal              @default(0) @db.Decimal(5, 2)
+  annualDiscount            Decimal              @default(0) @db.Decimal(5, 2)
+  effectiveFrom             DateTime
+  effectiveUntil            DateTime?
+  createdById               String
+  createdAt                 DateTime             @default(now())
+  plan                      PricingPlan          @relation(fields: [planId], references: [id], onDelete: Restrict)
+  createdBy                 User                 @relation("PricingVersionCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  features                  PricingPlanFeature[]
+  quotations                Quotation[]
+  subscriptions             SchoolSubscription[]
+
+  @@unique([planId, version])
+  @@index([planId, effectiveFrom, effectiveUntil])
+  @@index([effectiveFrom, effectiveUntil])
+}
+
+model PricingPlanFeature {
+  id            String             @id @default(cuid())
+  planVersionId String
+  featureName   String
+  description   String?            @db.Text
+  isIncluded    Boolean            @default(true)
+  sortOrder     Int                @default(0)
+  createdAt     DateTime           @default(now())
+  planVersion   PricingPlanVersion @relation(fields: [planVersionId], references: [id], onDelete: Restrict)
+
+  @@index([planVersionId, sortOrder])
+}
+
+model PricingAddon {
+  id           String            @id @default(cuid())
+  planId       String?
+  name         String
+  description  String?           @db.Text
+  pricingType  PricingType
+  price        Decimal           @db.Decimal(12, 2)
+  billingCycle AddonBillingCycle
+  isActive     Boolean           @default(false)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  plan         PricingPlan?      @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  @@index([planId, isActive])
+  @@index([isActive, billingCycle])
+}
+
+model Quotation {
+  id                     String                  @id @default(cuid())
+  quotationNumber        String                  @unique
+  leadId                 String
+  partnerId              String
+  createdById            String
+  pricingPlanVersionId   String
+  revisionNumber         Int                     @default(1)
+  previousQuotationId    String?
+  schoolNameSnapshot     String
+  schoolAddressSnapshot  String?                 @db.Text
+  schoolContactSnapshot  String?                 @db.Text
+  studentCount           Int
+  billingCycle           BillingCycle
+  currency               String                  @default("INR")
+  subtotal               Decimal                 @db.Decimal(12, 2)
+  discountAmount         Decimal                 @default(0) @db.Decimal(12, 2)
+  discountPercent        Decimal                 @default(0) @db.Decimal(5, 2)
+  discountStatus         QuotationDiscountStatus @default(NOT_REQUESTED)
+  discountReviewedById   String?
+  discountReviewedAt     DateTime?
+  discountReviewNote     String?                 @db.Text
+  setupFee               Decimal                 @default(0) @db.Decimal(12, 2)
+  taxAmount              Decimal                 @default(0) @db.Decimal(12, 2)
+  totalAmount            Decimal                 @db.Decimal(12, 2)
+  status                 QuotationStatus         @default(DRAFT)
+  issuedAt               DateTime?
+  validUntil             DateTime
+  termsSnapshot          String                  @db.Text
+  companyDetailsSnapshot Json
+  pdfStorageKey          String?
+  idempotencyKey         String                  @unique
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  lead                   SchoolLead              @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  partner                SalesPartner            @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  createdBy              User                    @relation("QuotationCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  pricingPlanVersion     PricingPlanVersion      @relation(fields: [pricingPlanVersionId], references: [id], onDelete: Restrict)
+  discountReviewedBy     User?                   @relation("QuotationDiscountReviewer", fields: [discountReviewedById], references: [id], onDelete: Restrict)
+  previousQuotation      Quotation?              @relation("QuotationRevisions", fields: [previousQuotationId], references: [id], onDelete: Restrict)
+  revisions              Quotation[]             @relation("QuotationRevisions")
+  items                  QuotationItem[]
+  activities             QuotationActivity[]
+  shareTokens            QuotationShareToken[]
+  registrations          SchoolRegistration[]
+  schoolClients          SchoolClient[]
+  subscriptions          SchoolSubscription[]
+  clientPayments         ClientPayment[]
+
+  @@unique([previousQuotationId, revisionNumber])
+  @@index([leadId, createdAt])
+  @@index([partnerId, status, createdAt])
+  @@index([status, validUntil])
+  @@index([pricingPlanVersionId])
+}
+
+model QuotationItem {
+  id          String            @id @default(cuid())
+  quotationId String
+  itemName    String
+  description String?           @db.Text
+  quantity    Decimal           @db.Decimal(12, 2)
+  unitPrice   Decimal           @db.Decimal(12, 2)
+  amount      Decimal           @db.Decimal(12, 2)
+  itemType    QuotationItemType
+  createdAt   DateTime          @default(now())
+  quotation   Quotation         @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+
+  @@index([quotationId, createdAt])
+}
+
+model QuotationActivity {
+  id            String                  @id @default(cuid())
+  quotationId   String
+  performedById String
+  action        QuotationActivityAction
+  description   String                  @db.Text
+  metadata      Json?
+  createdAt     DateTime                @default(now())
+  quotation     Quotation               @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  performedBy   User                    @relation("QuotationActivityPerformer", fields: [performedById], references: [id], onDelete: Restrict)
+
+  @@index([quotationId, createdAt])
+  @@index([performedById, createdAt])
+}
+
+model QuotationShareToken {
+  id          String    @id @default(cuid())
+  quotationId String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  createdBy   User      @relation("QuotationShareCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([quotationId, expiresAt, revokedAt])
+  @@index([createdById, createdAt])
+}
+
+
+model CommissionRule {
+  id                    String                  @id @default(cuid())
+  name                  String
+  leadSource            LeadSource?
+  partnerId             String?
+  pricingPlanId         String?
+  rate                  Decimal                 @db.Decimal(5, 2)
+  priority              Int                     @default(100)
+  applicablePaymentType CommissionPaymentType   @default(INITIAL)
+  version               Int                     @default(1)
+  isActive              Boolean                 @default(true)
+  effectiveFrom         DateTime
+  effectiveUntil        DateTime?
+  createdById           String
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  partner               SalesPartner?           @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  pricingPlan           PricingPlan?            @relation(fields: [pricingPlanId], references: [id], onDelete: Restrict)
+  createdBy             User                    @relation("CommissionRuleCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  transactions          CommissionTransaction[]
+
+  @@index([isActive, effectiveFrom, effectiveUntil])
+  @@index([partnerId, leadSource, pricingPlanId, isActive])
+  @@index([priority, createdAt])
+}
+
+model CommissionTransaction {
+  id                     String                 @id @default(cuid())
+  commissionCode         String                 @unique
+  partnerId              String
+  clientId               String
+  clientPaymentId        String                 @unique
+  commissionRuleId       String
+  commissionRateSnapshot Decimal                @db.Decimal(5, 2)
+  eligibleAmount         Decimal                @db.Decimal(12, 2)
+  commissionAmount       Decimal                @db.Decimal(12, 2)
+  currency               String                 @default("INR")
+  leadSourceSnapshot     LeadSource
+  paymentType            CommissionPaymentType  @default(INITIAL)
+  status                 CommissionStatus       @default(PENDING_APPROVAL)
+  approvedById           String?
+  approvedAt             DateTime?
+  rejectionReason        String?                @db.Text
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+  partner                SalesPartner           @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  client                 SchoolClient           @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  clientPayment          ClientPayment          @relation(fields: [clientPaymentId], references: [id], onDelete: Restrict)
+  commissionRule         CommissionRule         @relation(fields: [commissionRuleId], references: [id], onDelete: Restrict)
+  approvedBy             User?                  @relation("CommissionApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  adjustments            CommissionAdjustment[]
+  payoutAllocations      PayoutAllocation[]
+
+  @@index([partnerId, status, createdAt])
+  @@index([clientId, createdAt])
+  @@index([status, createdAt])
+}
+
+model CommissionAdjustment {
+  id                      String                   @id @default(cuid())
+  commissionTransactionId String
+  adjustmentAmount        Decimal                  @db.Decimal(12, 2)
+  adjustmentType          CommissionAdjustmentType
+  reason                  String                   @db.Text
+  sourcePaymentId         String?                  @unique
+  createdById             String
+  createdAt               DateTime                 @default(now())
+  commissionTransaction   CommissionTransaction    @relation(fields: [commissionTransactionId], references: [id], onDelete: Restrict)
+  sourcePayment           ClientPayment?           @relation("ReversalAdjustmentPayment", fields: [sourcePaymentId], references: [id], onDelete: Restrict)
+  createdBy               User                     @relation("CommissionAdjustmentCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([commissionTransactionId, createdAt])
+  @@index([createdById, createdAt])
+}
+
+model PartnerPayoutAccount {
+  id                     String                          @id @default(cuid())
+  partnerId              String
+  accountHolderName      String
+  bankName               String
+  encryptedAccountNumber String
+  maskedAccountNumber    String
+  ifscCode               String
+  encryptedUpiId         String?
+  maskedUpiId            String?
+  verificationStatus     PayoutAccountVerificationStatus @default(PENDING)
+  verifiedById           String?
+  verifiedAt             DateTime?
+  rejectionReason        String?                         @db.Text
+  isDefault              Boolean                         @default(true)
+  createdAt              DateTime                        @default(now())
+  updatedAt              DateTime                        @updatedAt
+  partner                SalesPartner                    @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  verifiedBy             User?                           @relation("PayoutAccountVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
+  payoutRequests         PayoutRequest[]
+
+  @@index([partnerId, verificationStatus, isDefault])
+}
+
+model PayoutRequest {
+  id                    String                @id @default(cuid())
+  payoutCode            String                @unique
+  partnerId             String
+  payoutAccountId       String?
+  requestedAmount       Decimal               @db.Decimal(12, 2)
+  currency              String                @default("INR")
+  status                PayoutStatus          @default(REQUESTED)
+  payoutAccountSnapshot Json
+  idempotencyKey        String                @unique
+  requestedAt           DateTime              @default(now())
+  reviewedById          String?
+  reviewedAt            DateTime?
+  rejectionReason       String?               @db.Text
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  partner               SalesPartner          @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  payoutAccount         PartnerPayoutAccount? @relation(fields: [payoutAccountId], references: [id], onDelete: SetNull)
+  reviewedBy            User?                 @relation("PayoutReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  allocations           PayoutAllocation[]
+  payoutTransaction     PayoutTransaction?
+
+  @@index([partnerId, status, requestedAt])
+  @@index([status, requestedAt])
+}
+
+model PayoutAllocation {
+  id                      String                @id @default(cuid())
+  payoutRequestId         String
+  commissionTransactionId String
+  allocatedAmount         Decimal               @db.Decimal(12, 2)
+  createdAt               DateTime              @default(now())
+  payoutRequest           PayoutRequest         @relation(fields: [payoutRequestId], references: [id], onDelete: Restrict)
+  commissionTransaction   CommissionTransaction @relation(fields: [commissionTransactionId], references: [id], onDelete: Restrict)
+
+  @@unique([payoutRequestId, commissionTransactionId])
+  @@index([commissionTransactionId])
+}
+
+model PayoutTransaction {
+  id                   String              @id @default(cuid())
+  payoutRequestId      String              @unique
+  partnerId            String
+  amount               Decimal             @db.Decimal(12, 2)
+  currency             String              @default("INR")
+  paymentMethod        PayoutPaymentMethod
+  transactionReference String
+  notes                String?             @db.Text
+  paidAt               DateTime
+  recordedById         String
+  createdAt            DateTime            @default(now())
+  payoutRequest        PayoutRequest       @relation(fields: [payoutRequestId], references: [id], onDelete: Restrict)
+  partner              SalesPartner        @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  recordedBy           User                @relation("PayoutRecorder", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  @@index([partnerId, paidAt])
+  @@index([transactionReference])
+}
+
+model SalesResource {
+  id               String            @id @default(cuid())
+  title            String
+  description      String?           @db.Text
+  resourceType     SalesResourceType
+  category         String
+  storageKey       String?           @unique
+  originalFileName String?
+  mimeType         String?
+  fileSize         Int?
+  externalUrl      String?
+  content          String?           @db.Text
+  isPublished      Boolean           @default(false)
+  sortOrder        Int               @default(0)
+  createdById      String
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  createdBy        User              @relation("SalesResourceCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([isPublished, resourceType, sortOrder])
+  @@index([category, isPublished])
+}
+
+model TrainingModule {
+  id                String             @id @default(cuid())
+  title             String
+  description       String             @db.Text
+  videoUrl          String?
+  content           String             @db.Text
+  estimatedDuration Int                @default(10)
+  sortOrder         Int                @default(0)
+  isRequired        Boolean            @default(false)
+  isPublished       Boolean            @default(false)
+  createdById       String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  createdBy         User?              @relation("TrainingModuleCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  progress          TrainingProgress[]
+
+  @@index([isPublished, sortOrder])
+}
+
+model TrainingProgress {
+  id               String                 @id @default(cuid())
+  partnerId        String
+  trainingModuleId String
+  status           TrainingProgressStatus @default(NOT_STARTED)
+  completedAt      DateTime?
+  updatedAt        DateTime               @updatedAt
+  partner          SalesPartner           @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  trainingModule   TrainingModule         @relation(fields: [trainingModuleId], references: [id], onDelete: Cascade)
+
+  @@unique([partnerId, trainingModuleId])
+  @@index([partnerId, status])
+}
+
+model SupportTicket {
+  id              String              @id @default(cuid())
+  ticketCode      String              @unique
+  partnerId       String
+  subject         String
+  category        SupportCategory
+  priority        LeadPriority        @default(MEDIUM)
+  status          SupportTicketStatus @default(OPEN)
+  assignedAdminId String?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  resolvedAt      DateTime?
+  partner         SalesPartner        @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  assignedAdmin   User?               @relation("SupportAdmin", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  messages        SupportMessage[]
+
+  @@index([partnerId, status, updatedAt])
+  @@index([status, priority, updatedAt])
+  @@index([assignedAdminId, status])
+}
+
+model SupportMessage {
+  id                   String        @id @default(cuid())
+  ticketId             String
+  senderId             String
+  message              String        @db.Text
+  attachmentStorageKey String?       @unique
+  attachmentFileName   String?
+  attachmentMimeType   String?
+  attachmentSize       Int?
+  createdAt            DateTime      @default(now())
+  ticket               SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  sender               User          @relation("SupportMessageSender", fields: [senderId], references: [id], onDelete: Restrict)
+
+  @@index([ticketId, createdAt])
+}
+
+model Announcement {
+  id          String                  @id @default(cuid())
+  title       String
+  content     String                  @db.Text
+  audience    AnnouncementAudience    @default(ALL_PARTNERS)
+  priority    AnnouncementPriority    @default(NORMAL)
+  publishedAt DateTime                @default(now())
+  expiresAt   DateTime?
+  isPublished Boolean                 @default(false)
+  createdById String
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  createdBy   User                    @relation("AnnouncementCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  recipients  AnnouncementRecipient[]
+
+  @@index([isPublished, audience, publishedAt])
+  @@index([expiresAt])
+}
+
+model AnnouncementRecipient {
+  id             String       @id @default(cuid())
+  announcementId String
+  partnerId      String
+  announcement   Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  partner        SalesPartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+
+  @@unique([announcementId, partnerId])
+  @@index([partnerId])
+}
+
+model PartnerTarget {
+  id          String            @id @default(cuid())
+  partnerId   String
+  targetType  PartnerTargetType
+  targetValue Decimal           @db.Decimal(12, 2)
+  periodStart DateTime
+  periodEnd   DateTime
+  createdById String
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  partner     SalesPartner      @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  createdBy   User              @relation("PartnerTargetCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([partnerId, targetType, periodStart, periodEnd])
+}
+
+model Notification {
+  id               String                 @id @default(cuid())
+  recipientUserId  String
+  notificationType String
+  title            String
+  message          String                 @db.Text
+  entityType       String?
+  entityId         String?
+  actionUrl        String?
+  priority         NotificationPriority   @default(NORMAL)
+  dedupeKey        String?                @unique
+  readAt           DateTime?
+  createdAt        DateTime               @default(now())
+  recipient        User                   @relation("NotificationRecipient", fields: [recipientUserId], references: [id], onDelete: Cascade)
+  deliveries       NotificationDelivery[]
+
+  @@index([recipientUserId, readAt, createdAt])
+  @@index([recipientUserId, createdAt])
+}
+
+model NotificationPreference {
+  id               String   @id @default(cuid())
+  userId           String
+  notificationType String
+  inAppEnabled     Boolean  @default(true)
+  emailEnabled     Boolean  @default(false)
+  pushEnabled      Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, notificationType])
+}
+
+model PushSubscription {
+  id             String    @id @default(cuid())
+  userId         String
+  endpoint       String    @unique
+  encryptionKeys Json
+  deviceLabel    String?
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  lastUsedAt     DateTime?
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+}
+
+model AutomationJob {
+  id             String              @id @default(cuid())
+  jobType        String
+  payload        Json
+  scheduledAt    DateTime
+  status         AutomationJobStatus @default(PENDING)
+  attemptCount   Int                 @default(0)
+  maxAttempts    Int                 @default(3)
+  idempotencyKey String              @unique
+  lockedBy       String?
+  lockedAt       DateTime?
+  lastError      String?             @db.Text
+  completedAt    DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  runs           AutomationRun[]
+
+  @@index([status, scheduledAt])
+  @@index([jobType, createdAt])
+}
+
+model AutomationRun {
+  id            String              @id @default(cuid())
+  jobId         String
+  startedAt     DateTime            @default(now())
+  completedAt   DateTime?
+  status        AutomationRunStatus @default(RUNNING)
+  durationMs    Int?
+  resultSummary Json?
+  errorSummary  String?             @db.Text
+  job           AutomationJob       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, startedAt])
+}
+
+model NotificationDelivery {
+  id                String          @id @default(cuid())
+  notificationId    String
+  channel           DeliveryChannel
+  status            DeliveryStatus  @default(PENDING)
+  attemptedAt       DateTime        @default(now())
+  deliveredAt       DateTime?
+  providerReference String?
+  errorSummary      String?         @db.Text
+  notification      Notification    @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@index([notificationId, channel])
+  @@index([status, attemptedAt])
+}
